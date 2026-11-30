@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Reasons Why I Luv U 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-50:#fff3f7;
+    --pink-100:#ffe1ec;
+    --pink-200:#ffc2d9;
+    --pink-300:#ff9fc3;
+    --pink-400:#ff77ab;
+    --pink-500:#f4508f;
+    --pink-600:#d63d78;
+    --cream:#fffaf9;
+    --plum:#5b2a45;
+    --gold:#ffd9a0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    font-family:'Quicksand', sans-serif;
+    background: radial-gradient(circle at 15% 10%, var(--pink-100), var(--cream) 45%),
+                radial-gradient(circle at 90% 80%, var(--pink-200), transparent 55%),
+                var(--cream);
+    color:var(--plum);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* floating hearts background */
+  #hearts-bg{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .bg-heart{
+    position:absolute; bottom:-10%;
+    font-size: 22px;
+    opacity:0.35;
+    color: var(--pink-300);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.5; }
+    90%{ opacity:0.35; }
+    100%{ transform: translateY(-115vh) translateX(var(--drift,20px)) rotate(25deg); opacity:0; }
+  }
+
+  header{
+    position:relative; z-index:2;
+    text-align:center;
+    padding: 56px 20px 20px;
+  }
+  .eyebrow{
+    font-size:13px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--pink-500); font-weight:700;
+  }
+  h1{
+    font-family:'Caveat', cursive;
+    font-size: clamp(42px, 9vw, 78px);
+    margin: 6px 0 4px;
+    color: var(--pink-600);
+    line-height:1;
+    text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+  }
+  .subtitle{
+    max-width: 480px; margin: 0 auto;
+    font-size:15px; color:#8a5a72; line-height:1.5;
+  }
+  .subtitle b{color:var(--pink-600);}
+
+  /* progress jar */
+  .progress-wrap{
+    position:relative; z-index:2;
+    max-width: 520px; margin: 28px auto 8px;
+    padding: 0 24px;
+  }
+  .progress-label{
+    display:flex; justify-content:space-between; font-size:13px;
+    font-weight:700; color:var(--pink-600); margin-bottom:6px;
+  }
+  .progress-track{
+    height:14px; border-radius:20px; background:var(--pink-100);
+    box-shadow: inset 0 2px 4px rgba(214,61,120,0.15);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; width:0%;
+    background: linear-gradient(90deg, var(--pink-400), var(--pink-500));
+    border-radius:20px;
+    transition: width .5s cubic-bezier(.4,1.4,.6,1);
+  }
+
+  main{
+    position:relative; z-index:2;
+    max-width: 880px;
+    margin: 28px auto 80px;
+    padding: 0 20px;
+  }
+
+  .hint{
+    text-align:center; font-size:14px; color:#a1728a; margin-bottom:22px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 10px;
+  }
+
+  .heart-btn{
+    aspect-ratio:1/1;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .heart-btn svg{
+    width:72%; height:72%;
+    transition: transform .25s cubic-bezier(.4,1.6,.5,1), filter .25s;
+    filter: drop-shadow(0 2px 3px rgba(214,61,120,0.15));
+  }
+  .heart-btn .num{
+    position:absolute; font-size:10px; font-weight:700;
+    color: var(--pink-600); opacity:.55;
+    pointer-events:none;
+  }
+  .heart-btn.opened .num{ color:#fff; opacity:.9; }
+  .heart-btn:hover svg{ transform: scale(1.15) rotate(-4deg); }
+  .heart-btn:active svg{ transform: scale(0.92); }
+  .heart-btn.opened svg .fill{ fill: var(--pink-500); }
+  .heart-btn.opened svg{ animation: pop .4s ease; }
+  .heart-btn.special svg .fill{ fill: var(--gold); }
+  @keyframes pop{
+    0%{ transform: scale(0.6); }
+    60%{ transform: scale(1.25); }
+    100%{ transform: scale(1); }
+  }
+
+  /* modal / note */
+  .overlay{
+    position:fixed; inset:0; z-index:50;
+    background: rgba(91,42,69,0.35);
+    backdrop-filter: blur(3px);
+    display:flex; align-items:center; justify-content:center;
+    padding: 24px;
+    opacity:0; pointer-events:none;
+    transition: opacity .25s ease;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+
+  .note-card{
+    width: 100%; max-width: 420px;
+    background: linear-gradient(160deg, #fff, var(--pink-50));
+    border-radius: 22px;
+    padding: 36px 30px 30px;
+    text-align:center;
+    position:relative;
+    box-shadow: 0 25px 50px rgba(91,42,69,0.25);
+    transform: scale(0.85) translateY(20px);
+    transition: transform .3s cubic-bezier(.3,1.6,.5,1);
+    border: 1px solid var(--pink-200);
+  }
+  .overlay.show .note-card{ transform: scale(1) translateY(0); }
+  .note-num{
+    font-family:'Caveat', cursive;
+    font-size: 22px;
+    color: var(--pink-400);
+    display:block;
+    margin-bottom:6px;
+  }
+  .note-text{
+    font-size: clamp(19px, 4.4vw, 24px);
+    line-height:1.45;
+    color: var(--plum);
+    font-weight:600;
+  }
+  .note-text b{ color: var(--pink-600); }
+  .close-btn{
+    position:absolute; top:14px; right:16px;
+    border:none; background:var(--pink-100); color:var(--pink-600);
+    width:30px; height:30px; border-radius:50%;
+    font-size:16px; cursor:pointer; line-height:1;
+  }
+  .next-nav{
+    display:flex; gap:10px; justify-content:center; margin-top:22px;
+  }
+  .nav-btn{
+    border:none; padding:10px 18px; border-radius:30px;
+    background: var(--pink-500); color:#fff; font-weight:700;
+    font-family:'Quicksand',sans-serif; font-size:14px; cursor:pointer;
+    transition: transform .15s, background .2s;
+  }
+  .nav-btn.secondary{ background: var(--pink-100); color:var(--pink-600); }
+  .nav-btn:hover{ transform: translateY(-2px); }
+
+  /* controls */
+  .controls{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    margin: 24px 0 30px;
+  }
+  .pill-btn{
+    border: 1.5px solid var(--pink-300);
+    background: #fff;
+    color: var(--pink-600);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700; font-size:13.5px;
+    cursor:pointer;
+    transition: all .2s;
+  }
+  .pill-btn:hover{ background: var(--pink-500); color:#fff; }
+
+  /* finale */
+  .finale{
+    display:none;
+    text-align:center;
+    margin-top: 40px;
+    padding: 34px 26px;
+    background: linear-gradient(160deg, #fff, var(--pink-50));
+    border-radius: 24px;
+    border: 1px solid var(--pink-200);
+    box-shadow: 0 20px 40px rgba(214,61,120,0.15);
+  }
+  .finale.show{ display:block; animation: fadeUp .6s ease; }
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(16px);} to{opacity:1; transform:translateY(0);} }
+  .finale h2{
+    font-family:'Caveat', cursive; color: var(--pink-600);
+    font-size: clamp(30px, 6vw, 46px); margin: 0 0 10px;
+  }
+  .finale p{ font-size:15px; color:#8a5a72; max-width:460px; margin:0 auto; line-height:1.6; }
+
+  footer{
+    text-align:center; padding: 30px 20px 50px;
+    font-family:'Caveat', cursive; font-size:20px;
+    color: var(--pink-500); position:relative; z-index:2;
+  }
+
+  /* confetti hearts on finale */
+  .confetti{
+    position:fixed; top:-5%; z-index:60; pointer-events:none;
+    font-size:20px; animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{ transform: translateY(110vh) rotate(360deg); opacity:0.2; }
+  }
+
+  @media (max-width:420px){
+    .grid{ grid-template-columns: repeat(auto-fill, minmax(46px,1fr)); gap:8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-heart, .heart-btn.opened svg, .finale.show{ animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<header>
+  <div class="eyebrow">a note for u</div>
+  <h1>100 Reasons Why I Luv U</h1>
+  <p class="subtitle">Every little heart below is holding one reason, <b>Alina</b>. Tap them one by one — or however u like — and let's see how far we get. c:</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="progress-count">0 / 100 opened</span>
+    <span id="progress-percent">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<main>
+  <p class="hint">tap a heart to reveal its reason 💗</p>
+
+  <div class="controls">
+    <button class="pill-btn" id="btn-random">✨ Surprise me</button>
+    <button class="pill-btn" id="btn-open-all">💌 Reveal everything</button>
+    <button class="pill-btn" id="btn-reset">↺ Start over</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="finale" id="finale">
+    <h2>That's all 100, luv.</h2>
+    <p>And honestly? I could probably write a hundred more. Out of every person in this world, I'm endlessly grateful I get to luv u. c:</p>
+  </div>
+</main>
+
+<footer>made with a whole lot of luv, just for u 💗</footer>
+
+<div class="overlay" id="overlay">
+  <div class="note-card">
+    <button class="close-btn" id="close-btn">✕</button>
+    <span class="note-num" id="note-num">Reason #1</span>
+    <p class="note-text" id="note-text"></p>
+    <div class="next-nav">
+      <button class="nav-btn secondary" id="btn-prev">← prev</button>
+      <button class="nav-btn" id="btn-next">next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const reasons = [
+"Cuz u make ordinary days feel special.",
+"Cuz ur smile can change my mood.",
+"Cuz I can be myself around u.",
+"Cuz u know how to make me laugh.",
+"Cuz I luv the way u look at me.",
+"Cuz u have a unique way of being.",
+"Cuz u make me feel important.",
+"Cuz u listen whens I need to talk.",
+"Cuz u care about me.",
+"Cuz I trust u.",
+"Cuz u give me peace.",
+"Cuz I luv ur personality.",
+"Cuz u have such a big heart.",
+"Cuz u are special without even trying.",
+"Cuz u make me miss u whens ur not around.",
+"Cuz every moment with u is worth it.",
+"Cuz I could talk to u for hours.",
+"Cuz even ur little habits are cute to me.",
+"Cuz u can make me smile without even realizing it.",
+"Cuz u make me feel loved.",
+"Cuz u are genuine.",
+"Cuz I admire the way u think.",
+"Cuz I luv the way u express urself.",
+"Cuz I luv sharing things with u.",
+"Cuz with u, I never feel like I have to pretend.",
+"Cuz u inspire me to be better.",
+"Cuz u celebrate my little victories.",
+"Cuz ur there whens things get difficult.",
+"Cuz u make me feel less alone.",
+"Cuz I luv ur sense of humor.",
+"Cuz theres something about ur eyes I cant ignore.",
+"Cuz I luv hearing ur voice.",
+"Cuz ur hugs feel like home.",
+"Cuz time goes by too fast whens Im with u.",
+"Cuz even doing nothing with u can be fun.",
+"Cuz I luv discovering new things about u.",
+"Cuz u can always surprise me.",
+"Cuz u have such a beautiful sensitivity.",
+"Cuz I luv the way u treat the people u care about.",
+"Cuz ur stronger than u think.",
+"Cuz I admire ur dreams.",
+"Cuz I want to see u achieve them.",
+"Cuz I luv watching u get excited about things u luv.",
+"Cuz ur messages can make my whole day better.",
+"Cuz I think about u more than I probably should.",
+"Cuz beautiful songs remind me of u.",
+"Cuz I luv imagining plans with u.",
+"Cuz u make me want to share my future with u.",
+"Cuz ur my favorite person to tell things to.",
+"Cuz I can talk to u about the most random things.",
+"Cuz I can also talk to u about the important things.",
+"Cuz u make me feel understood.",
+"Cuz u know whens I need affection.",
+"Cuz I luv taking care of u.",
+"Cuz I luv the way u take care of me.",
+"Cuz ur little gestures mean so much to me.",
+"Cuz I luv seeing u happy.",
+"Cuz ur happiness makes me happy too.",
+"Cuz u have an energy that draws me in.",
+"Cuz u make me want to stay a little longer.",
+"Cuz I luv ur laugh.",
+"Cuz theres something beautiful about ur eyes.",
+"Cuz even whens ur mad at me, I still luv u.",
+"Cuz after an argument, I still want to make things right with u.",
+"Cuz u are perfect in every way.",
+"Cuz u accept my flaws.",
+"Cuz u help me accept my own flaws.",
+"Cuz I can learn from u.",
+"Cuz u make me feel lucky.",
+"Cuz ur one of those people I could never forget.",
+"Cuz I luv the way u show affection.",
+"Cuz u do little things that u probably dont even notice.",
+"Cuz u make me feel special without needing to do anything big.",
+"Cuz I luv being close to u.",
+"Cuz even whens were apart, I still feel connected to u.",
+"Cuz I luv hearing u say my name.",
+"Cuz u have a way of making everything feel more beautiful.",
+"Cuz uve given me memories Ill always want to keep.",
+"Cuz I want to make so many more memories with u.",
+"Cuz u make me excited for whats next.",
+"Cuz I like waiting for u.",
+"Cuz I luv hearing from u.",
+"Cuz I always want to know how ur doing.",
+"Cuz ur feelings matter to me.",
+"Cuz ur problems matter to me too.",
+"Cuz ur dreams matter to me.",
+"Cuz I luv being able to show u off.",
+"Cuz I luv telling people how special u are to me.",
+"Cuz u make me proud to have u in my life.",
+"Cuz uve taught me that luv is found in the little things.",
+"Cuz u make me want to enjoy the present more.",
+"Cuz I luv who we are whens were together.",
+"Cuz with u, I can be as cheesy as I want.",
+"Cuz u make my heart beat a little faster.",
+"Cuz I always find another reason to luv u.",
+"Cuz even after 95 reasons, I still dont have enough words.",
+"Cuz ur <b>Alina</b>, and theres nobody exactly like u.",
+"Cuz I dont luv u only for what u do, but for who u are.",
+"Cuz out of millions of people, I was lucky enough to find u.",
+"Cuz I simply luv u, <b>Alina</b>, and sometimes u dont need a reason to luv someone."
+];
+
+const TOTAL = reasons.length;
+const opened = new Set();
+let currentIndex = null;
+
+const heartSVG = (id) => `
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <path class="fill" d="M12 21s-7.5-4.7-10.2-9.1C.2 9 1 5.6 4 4.3c2.3-1 4.6-.1 6 1.9 1.4-2 3.7-2.9 6-1.9 3 1.3 3.8 4.7 2.2 7.6C19.5 16.3 12 21 12 21z" fill="${'var(--pink-200)'}" stroke="var(--pink-400)" stroke-width="1"/>
+</svg>`;
+
+const grid = document.getElementById('grid');
+for(let i=0;i<TOTAL;i++){
+  const btn = document.createElement('button');
+  btn.className = 'heart-btn' + (i>=95?' special':'');
+  btn.setAttribute('aria-label', 'Reason ' + (i+1));
+  btn.dataset.index = i;
+  btn.innerHTML = heartSVG(i) + `<span class="num">${i+1}</span>`;
+  btn.addEventListener('click', () => openReason(i));
+  grid.appendChild(btn);
+}
+
+const overlay = document.getElementById('overlay');
+const noteNum = document.getElementById('note-num');
+const noteText = document.getElementById('note-text');
+const progressCount = document.getElementById('progress-count');
+const progressPercent = document.getElementById('progress-percent');
+const progressFill = document.getElementById('progress-fill');
+const finale = document.getElementById('finale');
+
+function updateProgress(){
+  const n = opened.size;
+  progressCount.textContent = `${n} / ${TOTAL} opened`;
+  const pct = Math.round((n/TOTAL)*100);
+  progressPercent.textContent = pct + '%';
+  progressFill.style.width = pct + '%';
+  if(n === TOTAL){
+    finale.classList.add('show');
+    launchConfetti();
+  } else {
+    finale.classList.remove('show');
+  }
+}
+
+function markOpened(i){
+  if(!opened.has(i)){
+    opened.add(i);
+    const el = grid.querySelector(`[data-index="${i}"]`);
+    if(el) el.classList.add('opened');
+    updateProgress();
+  }
+}
+
+function openReason(i){
+  currentIndex = i;
+  noteNum.textContent = 'Reason #' + (i+1);
+  noteText.innerHTML = reasons[i];
+  overlay.classList.add('show');
+  markOpened(i);
+}
+
+document.getElementById('close-btn').addEventListener('click', () => {
+  overlay.classList.remove('show');
+});
+overlay.addEventListener('click', (e) => {
+  if(e.target === overlay) overlay.classList.remove('show');
+});
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if(currentIndex === null) return;
+  currentIndex = (currentIndex - 1 + TOTAL) % TOTAL;
+  openReason(currentIndex);
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  if(currentIndex === null) return;
+  currentIndex = (currentIndex + 1) % TOTAL;
+  openReason(currentIndex);
+});
+document.getElementById('btn-random').addEventListener('click', () => {
+  const unopened = [...Array(TOTAL).keys()].filter(i => !opened.has(i));
+  const pool = unopened.length ? unopened : [...Array(TOTAL).keys()];
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  openReason(pick);
+});
+document.getElementById('btn-open-all').addEventListener('click', () => {
+  for(let i=0;i<TOTAL;i++) markOpened(i);
+});
+document.getElementById('btn-reset').addEventListener('click', () => {
+  opened.clear();
+  grid.querySelectorAll('.heart-btn').forEach(el => el.classList.remove('opened'));
+  updateProgress();
+  overlay.classList.remove('show');
+});
+
+document.addEventListener('keydown', (e) => {
+  if(!overlay.classList.contains('show')) return;
+  if(e.key === 'Escape') overlay.classList.remove('show');
+  if(e.key === 'ArrowRight') document.getElementById('btn-next').click();
+  if(e.key === 'ArrowLeft') document.getElementById('btn-prev').click();
+});
+
+// floating background hearts
+const bg = document.getElementById('hearts-bg');
+const glyphs = ['💗','💕','🌸','💖'];
+for(let i=0;i<18;i++){
+  const h = document.createElement('span');
+  h.className = 'bg-heart';
+  h.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+  h.style.left = Math.random()*100 + '%';
+  h.style.setProperty('--drift', (Math.random()*80-40)+'px');
+  h.style.fontSize = (14 + Math.random()*18) + 'px';
+  h.style.animationDuration = (10 + Math.random()*12) + 's';
+  h.style.animationDelay = (Math.random()*10) + 's';
+  bg.appendChild(h);
+}
+
+function launchConfetti(){
+  for(let i=0;i<40;i++){
+    const c = document.createElement('span');
+    c.className = 'confetti';
+    c.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    c.style.left = Math.random()*100 + '%';
+    c.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    c.style.animationDelay = (Math.random()*0.6) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+updateProgress();
+</script>
+</body>
+</html>
